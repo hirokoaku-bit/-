@@ -1,0 +1,54 @@
+{
+  "env": {
+    "PYTHONUTF8": "1",
+    "PYTHONIOENCODING": "utf-8"
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/stop_guard.py\" 2>/dev/null || python \"$CLAUDE_PROJECT_DIR/.claude/stop_guard.py\" 2>/dev/null || true"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Read|Edit|Write|MultiEdit|NotebookEdit|Glob|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/soto_guard.py\" 2>/dev/null || python \"$CLAUDE_PROJECT_DIR/.claude/soto_guard.py\" 2>/dev/null || py -3 \"$CLAUDE_PROJECT_DIR/.claude/soto_guard.py\" 2>/dev/null || true"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/soto_guard.py\" post 2>/dev/null || python \"$CLAUDE_PROJECT_DIR/.claude/soto_guard.py\" post 2>/dev/null || py -3 \"$CLAUDE_PROJECT_DIR/.claude/soto_guard.py\" post 2>/dev/null || true"
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Bash|PowerShell|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/soto_guard.py\" post 2>/dev/null || python \"$CLAUDE_PROJECT_DIR/.claude/soto_guard.py\" post 2>/dev/null || py -3 \"$CLAUDE_PROJECT_DIR/.claude/soto_guard.py\" post 2>/dev/null || true"
+          }
+        ]
+      }
+    ]
+  }
+}
